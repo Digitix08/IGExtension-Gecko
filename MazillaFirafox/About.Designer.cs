@@ -31,6 +31,7 @@ namespace MazillaFirafox
             this.okButton = new System.Windows.Forms.Button();
             this.textBoxDescription = new System.Windows.Forms.TextBox();
             this.CheckUpdateButton = new System.Windows.Forms.Button();
+            this.GUIDLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // okButton
@@ -68,11 +69,22 @@ namespace MazillaFirafox
             this.CheckUpdateButton.TabIndex = 26;
             this.CheckUpdateButton.Text = "Check updates";
             // 
+            // GUIDLabel
+            // 
+            this.GUIDLabel.AutoSize = true;
+            this.GUIDLabel.Font = new System.Drawing.Font("Lucida Console", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.GUIDLabel.Location = new System.Drawing.Point(12, 99);
+            this.GUIDLabel.Name = "GUIDLabel";
+            this.GUIDLabel.Size = new System.Drawing.Size(47, 11);
+            this.GUIDLabel.TabIndex = 28;
+            this.GUIDLabel.Text = "GUID: ";
+            // 
             // About
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(435, 129);
+            this.Controls.Add(this.GUIDLabel);
             this.Controls.Add(this.textBoxDescription);
             this.Controls.Add(this.CheckUpdateButton);
             this.Controls.Add(this.okButton);
@@ -95,5 +107,6 @@ namespace MazillaFirafox
         private System.Windows.Forms.Button okButton;
         private System.Windows.Forms.TextBox textBoxDescription;
         private System.Windows.Forms.Button CheckUpdateButton;
+        private System.Windows.Forms.Label GUIDLabel;
     }
 }

@@ -16,13 +16,15 @@ namespace MazillaFirafox
         string home = "google.com";
         string defaultsearch = "http://www.google.com/search?q=";
         FFHistory hist;
+        IGExtHandle Handler;
         internal void SetHome(string mode)
         {
             home = mode;
         }
 
-        public FFbrowser()
+        public FFbrowser(IGExtHandle handle)
         {
+            Handler = handle;
             InitializeComponent();
             Xpcom.Initialize("Firefox64");
             hist = new FFHistory();
@@ -163,6 +165,7 @@ namespace MazillaFirafox
                 if (geckoWebBrowser1.Document.Title.Length > 0) title = geckoWebBrowser1.Document.Title;
             UriChanged(Convert.ToString(geckoWebBrowser1.Url));
             this.Text = title;
+            Handler.ChangedTitle(title);
             if (!geckoWebBrowser1.CanGoBack) { Back.Image = Properties.Resources.arrow_back_disabled; Back.Enabled = false; }
             else { Back.Image = Properties.Resources.arrow_back; Back.Enabled = true; }
             if (!geckoWebBrowser1.CanGoForward) { Forward.Image = Properties.Resources.arrow_forward_disabled; Forward.Enabled = false; }
@@ -246,7 +249,7 @@ namespace MazillaFirafox
 
         private void newWindowToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FFbrowser newtab = new FFbrowser();
+            FFbrowser newtab = new FFbrowser(Handler);
             newtab.Show();
         }
 

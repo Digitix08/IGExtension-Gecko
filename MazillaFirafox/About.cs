@@ -11,9 +11,12 @@ namespace MazillaFirafox
 {
     partial class About : Form
     {
+        IGExtHandle ext;
         public About()
         {
             InitializeComponent();
+            ext = new IGExtHandle();
+            //GUIDLabel.Text = ext.Id;
             this.Text = String.Format("{0} version {1}", AssemblyTitle, AssemblyVersion);
             /*this.labelProductName.Text = AssemblyProduct;
             this.labelVersion.Text = String.Format("Version {0}", AssemblyVersion);
