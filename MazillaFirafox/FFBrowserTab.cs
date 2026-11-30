@@ -15,7 +15,7 @@ namespace MazillaFirafox
     {
         string home = "google.com";
         string defaultsearch = "http://www.google.com/search?q=";
-        FFHistory hist;
+        FFConsole cons;
         IGExtHandle Handler;
         internal void SetHome(string mode)
         {
@@ -25,10 +25,9 @@ namespace MazillaFirafox
         public FFBrowserTab(IGExtHandle handle)
         {
             Handler = handle;
-            InitializeComponent();
             Xpcom.Initialize("Firefox64");
-            hist = new FFHistory();
-            hist.AttachToUControl(this);
+            InitializeComponent();
+            cons = new FFConsole();
         }
 
         private void FFBrowserTab_Load(object sender, EventArgs e)
@@ -38,19 +37,11 @@ namespace MazillaFirafox
         }
 
         //history
-        private void historyToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            hist.Show();
-        }
 
         private void geckoWebBrowser1_HistoryNewEntry(object sender, GeckoHistoryEventArgs e)
         {
-            hist.add(e.Url.ToString());
-        }
-
-        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            hist.Dispose();
+            Handler.AddToHistory(e.Url.ToString());
+            cons.LogNaviChange(e.Url.ToString());
         }
 
         public void ClearHistory()
@@ -258,6 +249,16 @@ namespace MazillaFirafox
         private void geckoWebBrowser1_DocumentTitleChanged(object sender, EventArgs e)
         {
             Handler.ChangedTitle(geckoWebBrowser1.DocumentTitle);
+        }
+
+        private void jsConsoleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            cons.Show();
+        }
+
+        private void geckoWebBrowser1_ConsoleMessage(object sender, ConsoleMessageEventArgs e)
+        {
+            cons.LogMessage(e.Message);
         }
     }
 }

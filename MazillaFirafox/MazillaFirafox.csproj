@@ -110,6 +110,12 @@
     <Compile Include="FFbrowser.Designer.cs">
       <DependentUpon>FFbrowser.cs</DependentUpon>
     </Compile>
+    <Compile Include="FFConsole.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FFConsole.Designer.cs">
+      <DependentUpon>FFConsole.cs</DependentUpon>
+    </Compile>
     <Compile Include="FFHistory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -132,6 +138,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FFbrowser.resx">
       <DependentUpon>FFbrowser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FFConsole.resx">
+      <DependentUpon>FFConsole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FFHistory.resx">
       <DependentUpon>FFHistory.cs</DependentUpon>

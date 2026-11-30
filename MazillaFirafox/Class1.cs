@@ -70,6 +70,7 @@ namespace MazillaFirafox
 
         //extras
         public void Log(string message) { Host.Log(message + Environment.NewLine + Environment.NewLine + Id); }
+        public void AddToHistory(string entry) { Host.AddToHistory(new HistoryEntry { Time = new DateTime().ToString(), Url = entry }); }
 
         // Extra metadata
         public string Icon => "icons/notes.png";

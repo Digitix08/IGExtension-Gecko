@@ -46,7 +46,7 @@ namespace MazillaFirafox
             this.GoTo = new System.Windows.Forms.PictureBox();
             this.geckoWebBrowser1 = new Gecko.GeckoWebBrowser();
             this.MoreContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.historyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.jsConsoleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
@@ -70,7 +70,7 @@ namespace MazillaFirafox
             this.tableLayoutPanel1.Controls.Add(this.geckoWebBrowser1, 0, 1);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(2);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 3;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
@@ -135,7 +135,7 @@ namespace MazillaFirafox
             // 
             this.More.Image = global::MazillaFirafox.Properties.Resources.more;
             this.More.Location = new System.Drawing.Point(528, 2);
-            this.More.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.More.Margin = new System.Windows.Forms.Padding(2);
             this.More.Name = "More";
             this.More.Size = new System.Drawing.Size(28, 28);
             this.More.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -149,7 +149,7 @@ namespace MazillaFirafox
             // 
             this.Search.Image = global::MazillaFirafox.Properties.Resources.search;
             this.Search.Location = new System.Drawing.Point(496, 2);
-            this.Search.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Search.Margin = new System.Windows.Forms.Padding(2);
             this.Search.Name = "Search";
             this.Search.Size = new System.Drawing.Size(28, 28);
             this.Search.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -163,7 +163,7 @@ namespace MazillaFirafox
             // 
             this.Back.Image = global::MazillaFirafox.Properties.Resources.arrow_back;
             this.Back.Location = new System.Drawing.Point(2, 2);
-            this.Back.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Back.Margin = new System.Windows.Forms.Padding(2);
             this.Back.Name = "Back";
             this.Back.Size = new System.Drawing.Size(28, 28);
             this.Back.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -177,7 +177,7 @@ namespace MazillaFirafox
             // 
             this.GoHome.Image = global::MazillaFirafox.Properties.Resources.home;
             this.GoHome.Location = new System.Drawing.Point(32, 2);
-            this.GoHome.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.GoHome.Margin = new System.Windows.Forms.Padding(2);
             this.GoHome.Name = "GoHome";
             this.GoHome.Size = new System.Drawing.Size(28, 28);
             this.GoHome.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -191,7 +191,7 @@ namespace MazillaFirafox
             // 
             this.Reload.Image = global::MazillaFirafox.Properties.Resources.arrow_reload;
             this.Reload.Location = new System.Drawing.Point(62, 2);
-            this.Reload.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Reload.Margin = new System.Windows.Forms.Padding(2);
             this.Reload.Name = "Reload";
             this.Reload.Size = new System.Drawing.Size(28, 28);
             this.Reload.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -205,7 +205,7 @@ namespace MazillaFirafox
             // 
             this.Forward.Image = global::MazillaFirafox.Properties.Resources.arrow_forward;
             this.Forward.Location = new System.Drawing.Point(92, 2);
-            this.Forward.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Forward.Margin = new System.Windows.Forms.Padding(2);
             this.Forward.Name = "Forward";
             this.Forward.Size = new System.Drawing.Size(28, 28);
             this.Forward.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -220,7 +220,7 @@ namespace MazillaFirafox
             this.GoToUrl.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.GoToUrl.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.GoToUrl.Location = new System.Drawing.Point(122, 2);
-            this.GoToUrl.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.GoToUrl.Margin = new System.Windows.Forms.Padding(2);
             this.GoToUrl.MaximumSize = new System.Drawing.Size(24577, 100);
             this.GoToUrl.Name = "GoToUrl";
             this.GoToUrl.Size = new System.Drawing.Size(338, 29);
@@ -231,7 +231,7 @@ namespace MazillaFirafox
             // 
             this.GoTo.Image = global::MazillaFirafox.Properties.Resources.go;
             this.GoTo.Location = new System.Drawing.Point(464, 2);
-            this.GoTo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.GoTo.Margin = new System.Windows.Forms.Padding(2);
             this.GoTo.Name = "GoTo";
             this.GoTo.Size = new System.Drawing.Size(28, 28);
             this.GoTo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -257,27 +257,28 @@ namespace MazillaFirafox
             this.geckoWebBrowser1.HistoryNewEntry += new System.EventHandler<Gecko.GeckoHistoryEventArgs>(this.geckoWebBrowser1_HistoryNewEntry);
             this.geckoWebBrowser1.ProgressChanged += new System.EventHandler<Gecko.GeckoProgressEventArgs>(this.geckoWebBrowser1_ProgressChanged);
             this.geckoWebBrowser1.DocumentTitleChanged += new System.EventHandler(this.geckoWebBrowser1_DocumentTitleChanged);
+            this.geckoWebBrowser1.ConsoleMessage += new System.EventHandler<Gecko.ConsoleMessageEventArgs>(this.geckoWebBrowser1_ConsoleMessage);
             // 
             // MoreContextMenuStrip
             // 
             this.MoreContextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.MoreContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.historyToolStripMenuItem,
+            this.jsConsoleToolStripMenuItem,
             this.aboutToolStripMenuItem});
             this.MoreContextMenuStrip.Name = "contextMenuStrip1";
-            this.MoreContextMenuStrip.Size = new System.Drawing.Size(113, 48);
+            this.MoreContextMenuStrip.Size = new System.Drawing.Size(170, 48);
             // 
-            // historyToolStripMenuItem
+            // jsConsoleToolStripMenuItem
             // 
-            this.historyToolStripMenuItem.Name = "historyToolStripMenuItem";
-            this.historyToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
-            this.historyToolStripMenuItem.Text = "History";
-            this.historyToolStripMenuItem.Click += new System.EventHandler(this.historyToolStripMenuItem_Click);
+            this.jsConsoleToolStripMenuItem.Name = "jsConsoleToolStripMenuItem";
+            this.jsConsoleToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
+            this.jsConsoleToolStripMenuItem.Text = "Javascript console";
+            this.jsConsoleToolStripMenuItem.Click += new System.EventHandler(this.jsConsoleToolStripMenuItem_Click);
             // 
             // aboutToolStripMenuItem
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
             this.aboutToolStripMenuItem.Text = "About ";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
@@ -325,7 +326,7 @@ namespace MazillaFirafox
         private Gecko.GeckoWebBrowser geckoWebBrowser1;
         private System.Windows.Forms.PictureBox More;
         private System.Windows.Forms.ContextMenuStrip MoreContextMenuStrip;
-        private System.Windows.Forms.ToolStripMenuItem historyToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem jsConsoleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem;
     }
 }
