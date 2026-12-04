@@ -113,6 +113,16 @@ namespace MazillaFirafox
             infosLabel.Text = infos.ToString() + " Info";
             miscsLabel.Text = miscs.ToString() + " Misc";
         }
+
+        private void logList_Click(object sender, EventArgs e)
+        {
+            if (LogLayoutPanel.Controls.Contains(textBox1))
+            {
+                LogLayoutPanel.Controls.Remove(textBox1);
+                LogLayoutPanel.SetColumnSpan(logList, 2);
+            }
+        }
+
         private void logList_KeyUp(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Return) GetItem(); }
         private void logList_DoubleClick(object sender, EventArgs e) => GetItem();
         private void GetItem()

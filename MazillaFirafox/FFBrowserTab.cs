@@ -6,6 +6,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
@@ -74,6 +75,7 @@ namespace MazillaFirafox
         {
             ClearHistory();
             if (!isLegacy) Handler.DoEraseHist();
+            else hist.ClearHistory();
         }
 
         public void ClearHistory()
@@ -287,6 +289,7 @@ namespace MazillaFirafox
         private void jsConsoleToolStripMenuItem_Click(object sender, EventArgs e)
         {
             cons.Show();
+            cons.BringToFront();
         }
 
         private void geckoWebBrowser1_ConsoleMessage(object sender, ConsoleMessageEventArgs e)
@@ -355,6 +358,18 @@ namespace MazillaFirafox
             serializer.SerializeToString(html, retval);
             File.WriteAllText(path, retval.ToString());
             Process.Start("notepad", path);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F12)
+            {
+                cons.Show();
+                cons.BringToFront();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
         }
     }
 }

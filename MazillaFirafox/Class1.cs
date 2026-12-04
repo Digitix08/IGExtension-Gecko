@@ -95,6 +95,7 @@ namespace MazillaFirafox
             form1.SetHome(mode);
             form1.Show();
             form1.FormClosing += Form1_FormClosing;
+            Directory.CreateDirectory(TempPath);
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
@@ -110,8 +111,9 @@ namespace MazillaFirafox
         {
             FFBrowserTab ftab = new FFBrowserTab(null);
             ftab.SetHome(mode);
-            return ftab;
             ftab.Disposed += Ftab_Disposed;
+            Directory.CreateDirectory(TempPath);
+            return ftab;
         }
 
         private void Ftab_Disposed(object sender, EventArgs e)

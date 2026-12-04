@@ -35,9 +35,15 @@ namespace MazillaFirafox
             if (!isLegacy) TempPath = Handler.TempPath;
             Xpcom.Initialize("Firefox64");
             InitializeComponent();
-            hist = new FFHistory();
             cons = new FFConsole();
-            hist.AttachToForm(this);
+            if (isLegacy)
+            {
+                hist = new FFHistory();
+                hist.AttachToForm(this);
+                HistElem.Enabled = true;
+                HistElem.ToolTipText = "";
+                HistElem.Click += HistElem_Click;
+            }
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -47,26 +53,28 @@ namespace MazillaFirafox
         }
 
         //history
-        private void historyToolStripMenuItem_Click(object sender, EventArgs e)
+        private void HistElem_Click(object sender, EventArgs e)
         {
             hist.Show();
         }
 
         private void geckoWebBrowser1_HistoryNewEntry(object sender, GeckoHistoryEventArgs e)
         {
-            hist.add(e.Url.ToString());
+            if (!isLegacy) Handler.AddToHistory(e.Url.ToString());
+            else hist.add(e.Url.ToString());
             cons.LogNaviChange(e.Url.ToString());
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            hist.Dispose();
+            if(isLegacy)hist.Dispose();
         }
 
         private void ClrHistory()
         {
             ClearHistory();
-            if(!isLegacy)Handler.DoEraseHist();
+            if (!isLegacy) Handler.DoEraseHist();
+            else hist.ClearHistory();
         }
 
         public void ClearHistory()
@@ -307,6 +315,7 @@ namespace MazillaFirafox
         private void javascriptConsoleToolStripMenuItem_Click(object sender, EventArgs e)
         {
             cons.Show();
+            cons.BringToFront();
         }
 
         private void geckoWebBrowser1_ConsoleMessage(object sender, ConsoleMessageEventArgs e)
@@ -373,6 +382,15 @@ namespace MazillaFirafox
             serializer.SerializeToString(html, retval);
             File.WriteAllText(path, retval.ToString());
             Process.Start("notepad", path);
+        }
+
+        private void FFbrowser_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyData == Keys.F12)
+            {
+                cons.Show();
+                cons.BringToFront();
+            }
         }
     }
 }

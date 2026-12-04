@@ -58,6 +58,10 @@ namespace MazillaFirafox
 
         private void button1_Click(object sender, EventArgs e)
         {
+            ClearHistory();
+        }
+        public void ClearHistory()
+        {
             listView1.Items.Clear();
             if (UsesTab) firaTab.ClearHistory();
             else firafox.ClearHistory();
