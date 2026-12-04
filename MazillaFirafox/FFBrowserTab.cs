@@ -44,6 +44,12 @@ namespace MazillaFirafox
             cons.LogNaviChange(e.Url.ToString());
         }
 
+        private void ClrHistory()
+        {
+            ClearHistory();
+            Handler.DoEraseHist();
+        }
+
         public void ClearHistory()
         {
             geckoWebBrowser1.History.Clear();
@@ -259,6 +265,11 @@ namespace MazillaFirafox
         private void geckoWebBrowser1_ConsoleMessage(object sender, ConsoleMessageEventArgs e)
         {
             cons.LogMessage(e.Message);
+        }
+
+        private void clearAllHistoryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ClrHistory();
         }
     }
 }

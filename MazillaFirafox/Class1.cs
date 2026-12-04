@@ -8,7 +8,7 @@ using IGExtensionCS;
 
 namespace MazillaFirafox
 {
-    public class IGExtHandle : IExtension, ITab, ICommands, IExtensionContent, ISettingsProvider, IWindow
+    public class IGExtHandle : IExtension, ITab, ICommands, IExtensionContent, ISettingsProvider, IWindow, IHistory
     {
         IHostContext Host;
         IGExtension ext;
@@ -68,9 +68,18 @@ namespace MazillaFirafox
         public void OnWindowOpened() { ext.CreateWindow(); }
         public void OnWindowClosing() { }
 
+        //ihistory
+        public event Action<HistoryEntry> HistoryNewEntry;
+        public event Action<HistoryEntry[]> HistoryEntriesRemoved;
+        public event Action HistoryErased;
+
+        public void AddToHistory(string entry) { HistoryNewEntry?.Invoke(new HistoryEntry { Time = DateTime.Now.ToString(), Url = entry }); }
+        public void DoEraseHist() { HistoryErased?.Invoke(); }
+        public void EraseHistory(HistoryEntry[] entries) { }
+        public void EraseAllHistory() { ext.ClearHistory(); }
+
         //extras
         public void Log(string message) { Host.Log(message + Environment.NewLine + Environment.NewLine + Id); }
-        public void AddToHistory(string entry) { Host.AddToHistory(new HistoryEntry { Time = DateTime.Now.ToString(), Url = entry }); }
 
         // Extra metadata
         public string Icon => "icons/notes.png";
@@ -78,6 +87,8 @@ namespace MazillaFirafox
     public class IGExtension
     {
         IGExtHandle handler;
+        FFBrowserTab ftab;
+        FFbrowser fbrowser;
         public IntPtr displayElem;
         [DllImport("user32.dll")]
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
@@ -90,18 +101,22 @@ namespace MazillaFirafox
 
         public void CreateTab()
         {
-            FFBrowserTab ftab = new FFBrowserTab(handler);
+            ftab = new FFBrowserTab(handler);
             string home = handler.Get("home", "http://google.com");
             ftab.SetHome(home);
             displayElem = ftab.Handle;
+            if(fbrowser != null)fbrowser.Dispose();
+            handler.Log("Tab created");
         }
 
         public void CreateWindow()
         {
-            FFbrowser form1 = new FFbrowser(handler);
+            fbrowser = new FFbrowser(handler);
             string home = handler.Get("home", "http://google.com");
-            form1.SetHome(home);
-            form1.Show();
+            fbrowser.SetHome(home);
+            fbrowser.Show();
+            if(ftab != null)ftab.Dispose();
+            handler.Log("Window created");
         }
 
         public void Resize(int width, int height)
@@ -113,6 +128,12 @@ namespace MazillaFirafox
                 width, height,
                 SWP_NOZORDER | SWP_NOACTIVATE
             );
+        }
+
+        public void ClearHistory()
+        {
+            if (fbrowser != null) fbrowser.ClearHistory();
+            if (ftab != null) ftab.ClearHistory();
         }
 
         //private static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, uint dwFlags);
