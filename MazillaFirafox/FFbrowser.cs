@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
@@ -129,6 +131,7 @@ namespace MazillaFirafox
             toolStripProgressBar1.PerformStep();
             toolStripProgressBar1.Step = oldstep;
             Reload.Image = Properties.Resources.arrow_reload;
+            Reload.Click += Reload_Click;
             status.Text = "Done";
         }
 
@@ -175,12 +178,41 @@ namespace MazillaFirafox
             UriChanged(Convert.ToString(geckoWebBrowser1.Url));
             this.Text = title;
             Handler.ChangedTitle(title);
-            if (!geckoWebBrowser1.CanGoBack) { Back.Image = Properties.Resources.arrow_back_disabled; Back.Enabled = false; }
-            else { Back.Image = Properties.Resources.arrow_back; Back.Enabled = true; }
-            if (!geckoWebBrowser1.CanGoForward) { Forward.Image = Properties.Resources.arrow_forward_disabled; Forward.Enabled = false; }
-            else { Forward.Image = Properties.Resources.arrow_forward; Forward.Enabled = true; }
+            CheckBack();
+            CheckForward();
             status.Text = "Downloaded";
         }
+
+        private void CheckBack()
+        {
+            if (!geckoWebBrowser1.CanGoBack) {
+                Back.Image = Properties.Resources.arrow_back_disabled;
+                Back.Enabled = false;
+                RightClickBack.Enabled = false;
+            }
+            else {
+                Back.Image = Properties.Resources.arrow_back;
+                Back.Enabled = true;
+                RightClickBack.Enabled = true;
+            }
+        }
+
+        private void CheckForward()
+        {
+            if (!geckoWebBrowser1.CanGoForward) {
+                Forward.Image = Properties.Resources.arrow_forward_disabled;
+                Forward.Enabled = false;
+                RightClickForward.Enabled = false;
+            }
+            else {
+                Forward.Image = Properties.Resources.arrow_forward;
+                Forward.Enabled = true;
+                RightClickForward.Enabled = true;
+            }
+        }
+
+        private void geckoWebBrowser1_CanGoBackChanged(object sender, EventArgs e) => CheckBack();
+        private void geckoWebBrowser1_CanGoForwardChanged(object sender, EventArgs e) => CheckForward();
 
         private void GoToUrl_KeyDown(object sender, KeyEventArgs e)
         {
@@ -190,7 +222,7 @@ namespace MazillaFirafox
             }
         }
 
-        private void webNavigate(string text)
+        public void webNavigate(string text)
         {
             if (text.Length > 0)
             {
@@ -281,6 +313,62 @@ namespace MazillaFirafox
         private void clearAllHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ClrHistory();
+        }
+
+        private void Undo_Click(object sender, EventArgs e)
+        {
+            if (geckoWebBrowser1.CanUndo) {
+                geckoWebBrowser1.Undo();
+            }
+        }
+
+        private void Redo_Click(object sender, EventArgs e)
+        {
+            if (geckoWebBrowser1.CanRedo)
+            {
+                geckoWebBrowser1.Redo();
+            }
+        }
+
+        private void Copy_Click(object sender, EventArgs e)
+        {
+            if (geckoWebBrowser1.CanCopySelection)
+            {
+                geckoWebBrowser1.CopySelection();
+            }
+        }
+
+        private void Paste_Click(object sender, EventArgs e)
+        {
+            if (geckoWebBrowser1.CanPaste ){
+                geckoWebBrowser1.Paste();
+            }
+        }
+
+        private void Cut_Click(object sender, EventArgs e) => geckoWebBrowser1.CutSelection(); 
+        
+        private void SelectAll_Click(object sender, EventArgs e)
+        {
+            geckoWebBrowser1.SelectAll();
+        }
+
+        private void geckoWebBrowser1_CreateWindow(object sender, GeckoCreateWindowEventArgs e)
+        {
+            FFbrowser browser = new FFbrowser(Handler);
+            browser.webNavigate(e.WebBrowser.Url.ToString());
+            e.Cancel = true;
+        }
+
+        private void ViewSource_Click(object sender, EventArgs e)
+        {
+            string name = string.Join("_", geckoWebBrowser1.DocumentTitle.Split(Path.GetInvalidFileNameChars()));
+            string path = Path.Combine(Handler.TempPath, name + ".txt");
+            nsIDOMDocument html = geckoWebBrowser1.Document.NativeDomDocument;
+            nsAString retval = new nsAString();
+            nsIDOMSerializer serializer = Xpcom.CreateInstance<nsIDOMSerializer>("@mozilla.org/xmlextras/xmlserializer;1");
+            serializer.SerializeToString(html, retval);
+            File.WriteAllText(path, retval.ToString());
+            Process.Start("notepad", path);
         }
     }
 }
