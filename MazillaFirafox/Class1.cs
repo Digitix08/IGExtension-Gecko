@@ -12,7 +12,7 @@ namespace MazillaFirafox
     public class IGExtHandle : IExtension, ITab, ICommands, IExtensionContent, ISettingsProvider, IWindow, IHistory
     {
         IHostContext Host;
-        IGExtension ext;
+        IGExtensionNew ext;
         public string TempPath = Path.GetTempPath() + "MazillaFirafox";
         Assembly asm = Assembly.GetExecutingAssembly();
 
@@ -30,7 +30,7 @@ namespace MazillaFirafox
         public bool SupportsFullScreen => false;
         public bool SupportsResize => true;
 
-        public void Initialize(IHostContext host) { ext = new IGExtension(this); Host = host; host.Log(Name + " version " + Version + " initialized" + Environment.NewLine + Environment.NewLine + Id); }
+        public void Initialize(IHostContext host) { ext = new IGExtensionNew(this); Host = host; host.Log(Name + " version " + Version + " initialized" + Environment.NewLine + Environment.NewLine + Id); }
         public void OnLoaded() { }
         public void OnUnloaded() { }
 
@@ -88,6 +88,39 @@ namespace MazillaFirafox
     }
     public class IGExtension
     {
+        string TempPath = Path.GetTempPath() + "MazillaFirafox";
+        public void init(string mode)
+        {
+            FFbrowser form1 = new FFbrowser(null);
+            form1.SetHome(mode);
+            form1.Show();
+            form1.FormClosing += Form1_FormClosing;
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Directory.Delete(TempPath, true);
+        }
+    }
+
+    public class IGTab
+    {
+        string TempPath = Path.GetTempPath() + "MazillaFirafox";
+        public UserControl init(string mode)
+        {
+            FFBrowserTab ftab = new FFBrowserTab(null);
+            ftab.SetHome(mode);
+            return ftab;
+            ftab.Disposed += Ftab_Disposed;
+        }
+
+        private void Ftab_Disposed(object sender, EventArgs e)
+        {
+            Directory.Delete(TempPath, true);
+        }
+    }
+    public class IGExtensionNew
+    {
         IGExtHandle handler;
         FFBrowserTab ftab;
         FFbrowser fbrowser;
@@ -96,7 +129,7 @@ namespace MazillaFirafox
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
         const uint SWP_NOZORDER = 0x0004;
         const uint SWP_NOACTIVATE = 0x0010;
-        public IGExtension(IGExtHandle handle)
+        public IGExtensionNew(IGExtHandle handle)
         {
             handler = handle;
         }

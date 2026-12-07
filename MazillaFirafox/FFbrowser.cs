@@ -17,9 +17,11 @@ namespace MazillaFirafox
     {
         string home = "google.com";
         string defaultsearch = "http://www.google.com/search?q=";
+        string TempPath;
         FFHistory hist;
         FFConsole cons;
         IGExtHandle Handler;
+        bool isLegacy = false;
         internal void SetHome(string mode)
         {
             home = mode;
@@ -27,7 +29,10 @@ namespace MazillaFirafox
 
         public FFbrowser(IGExtHandle handle)
         {
-            Handler = handle;
+            if (handle != null) Handler = handle;
+            else isLegacy = true;
+            TempPath = Path.GetTempPath() + "MazillaFirafox";
+            if (!isLegacy) TempPath = Handler.TempPath;
             Xpcom.Initialize("Firefox64");
             InitializeComponent();
             hist = new FFHistory();
@@ -61,7 +66,7 @@ namespace MazillaFirafox
         private void ClrHistory()
         {
             ClearHistory();
-            Handler.DoEraseHist();
+            if(!isLegacy)Handler.DoEraseHist();
         }
 
         public void ClearHistory()
@@ -177,7 +182,6 @@ namespace MazillaFirafox
                 if (geckoWebBrowser1.Document.Title.Length > 0) title = geckoWebBrowser1.Document.Title;
             UriChanged(Convert.ToString(geckoWebBrowser1.Url));
             this.Text = title;
-            Handler.ChangedTitle(title);
             CheckBack();
             CheckForward();
             status.Text = "Downloaded";
@@ -362,7 +366,7 @@ namespace MazillaFirafox
         private void ViewSource_Click(object sender, EventArgs e)
         {
             string name = string.Join("_", geckoWebBrowser1.DocumentTitle.Split(Path.GetInvalidFileNameChars()));
-            string path = Path.Combine(Handler.TempPath, name + ".txt");
+            string path = Path.Combine(TempPath, name + ".txt");
             nsIDOMDocument html = geckoWebBrowser1.Document.NativeDomDocument;
             nsAString retval = new nsAString();
             nsIDOMSerializer serializer = Xpcom.CreateInstance<nsIDOMSerializer>("@mozilla.org/xmlextras/xmlserializer;1");

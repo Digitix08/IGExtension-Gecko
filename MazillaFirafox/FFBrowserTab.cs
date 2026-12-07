@@ -17,7 +17,10 @@ namespace MazillaFirafox
     {
         string home = "google.com";
         string defaultsearch = "http://www.google.com/search?q=";
+        string TempPath;
+        bool isLegacy = false;
         FFConsole cons;
+        FFHistory hist;
         IGExtHandle Handler;
         internal void SetHome(string mode)
         {
@@ -26,10 +29,30 @@ namespace MazillaFirafox
 
         public FFBrowserTab(IGExtHandle handle)
         {
-            Handler = handle;
+            if (handle != null) Handler = handle;
+            else isLegacy = true;
+            TempPath = Path.GetTempPath() + "MazillaFirafox";
+            if (!isLegacy) TempPath = Handler.TempPath;
             Xpcom.Initialize("Firefox64");
             InitializeComponent();
             cons = new FFConsole();
+            if (isLegacy)
+            {
+                hist = new FFHistory();
+                hist.AttachToUControl(this);
+                ToolStripMenuItem HistElem = new ToolStripMenuItem()
+                {
+                    Name = "HistoryItem",
+                    Text = "History"
+                };
+                HistElem.Click += HistElem_Click;
+                MoreContextMenuStrip.Items.Insert(0, HistElem);
+            }
+        }
+
+        private void HistElem_Click(object sender, EventArgs e)
+        {
+            hist.Show();
         }
 
         private void FFBrowserTab_Load(object sender, EventArgs e)
@@ -42,14 +65,15 @@ namespace MazillaFirafox
 
         private void geckoWebBrowser1_HistoryNewEntry(object sender, GeckoHistoryEventArgs e)
         {
-            Handler.AddToHistory(e.Url.ToString());
+            if (!isLegacy) Handler.AddToHistory(e.Url.ToString());
+            else hist.add(e.Url.ToString());
             cons.LogNaviChange(e.Url.ToString());
         }
 
         private void ClrHistory()
         {
             ClearHistory();
-            Handler.DoEraseHist();
+            if (!isLegacy) Handler.DoEraseHist();
         }
 
         public void ClearHistory()
@@ -257,7 +281,7 @@ namespace MazillaFirafox
 
         private void geckoWebBrowser1_DocumentTitleChanged(object sender, EventArgs e)
         {
-            Handler.ChangedTitle(geckoWebBrowser1.DocumentTitle);
+            if (!isLegacy) Handler.ChangedTitle(geckoWebBrowser1.DocumentTitle);
         }
 
         private void jsConsoleToolStripMenuItem_Click(object sender, EventArgs e)
@@ -324,7 +348,7 @@ namespace MazillaFirafox
         private void ViewSource_Click(object sender, EventArgs e)
         {
             string name = string.Join("_", geckoWebBrowser1.DocumentTitle.Split(Path.GetInvalidFileNameChars()));
-            string path = Path.Combine(Handler.TempPath, name + ".txt");
+            string path = Path.Combine(TempPath, name + ".txt");
             nsIDOMDocument html = geckoWebBrowser1.Document.NativeDomDocument;
             nsAString retval = new nsAString();
             nsIDOMSerializer serializer = Xpcom.CreateInstance<nsIDOMSerializer>("@mozilla.org/xmlextras/xmlserializer;1");
