@@ -123,6 +123,18 @@ namespace MazillaFirafox
             }
         }
 
+        private void FFConsole_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyData == Keys.Escape)
+            {
+                if (LogLayoutPanel.Controls.Contains(textBox1))
+                {
+                    LogLayoutPanel.Controls.Remove(textBox1);
+                    LogLayoutPanel.SetColumnSpan(logList, 2);
+                }
+            }
+        }
+
         private void logList_KeyUp(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Return) GetItem(); }
         private void logList_DoubleClick(object sender, EventArgs e) => GetItem();
         private void GetItem()

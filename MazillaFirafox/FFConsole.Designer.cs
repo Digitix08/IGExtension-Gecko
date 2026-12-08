@@ -54,7 +54,7 @@ namespace MazillaFirafox
             this.logList.FullRowSelect = true;
             this.logList.HideSelection = false;
             this.logList.Location = new System.Drawing.Point(4, 60);
-            this.logList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.logList.Margin = new System.Windows.Forms.Padding(4);
             this.logList.Name = "logList";
             this.logList.Size = new System.Drawing.Size(1059, 453);
             this.logList.TabIndex = 3;
@@ -85,7 +85,7 @@ namespace MazillaFirafox
             this.LogLayoutPanel.Controls.Add(this.label1, 0, 1);
             this.LogLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.LogLayoutPanel.Location = new System.Drawing.Point(0, 0);
-            this.LogLayoutPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.LogLayoutPanel.Margin = new System.Windows.Forms.Padding(4);
             this.LogLayoutPanel.Name = "LogLayoutPanel";
             this.LogLayoutPanel.RowCount = 4;
             this.LogLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 25F));
@@ -98,7 +98,7 @@ namespace MazillaFirafox
             // clearLogs
             // 
             this.clearLogs.Location = new System.Drawing.Point(4, 521);
-            this.clearLogs.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.clearLogs.Margin = new System.Windows.Forms.Padding(4);
             this.clearLogs.Name = "clearLogs";
             this.clearLogs.Size = new System.Drawing.Size(100, 28);
             this.clearLogs.TabIndex = 2;
@@ -119,7 +119,7 @@ namespace MazillaFirafox
             this.tableLayoutPanel1.Controls.Add(this.warnsLabel, 0, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(137, 29);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -198,10 +198,12 @@ namespace MazillaFirafox
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1067, 554);
             this.Controls.Add(this.LogLayoutPanel);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.KeyPreview = true;
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FFConsole";
             this.Text = "Javascript console";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.SCRErrorIE_FormClosing);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FFConsole_KeyDown);
             this.LogLayoutPanel.ResumeLayout(false);
             this.LogLayoutPanel.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
