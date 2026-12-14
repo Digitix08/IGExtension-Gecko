@@ -45,10 +45,6 @@ namespace MazillaFirafox
             this.GoToUrl = new System.Windows.Forms.TextBox();
             this.GoTo = new System.Windows.Forms.PictureBox();
             this.geckoWebBrowser1 = new Gecko.GeckoWebBrowser();
-            this.MoreContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.jsConsoleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.clearAllHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.BrowserContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.RightClickBack = new System.Windows.Forms.ToolStripMenuItem();
             this.RightClickForward = new System.Windows.Forms.ToolStripMenuItem();
@@ -61,8 +57,12 @@ namespace MazillaFirafox
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.RightClickSelectAll = new System.Windows.Forms.ToolStripMenuItem();
             this.RightClickViewSource = new System.Windows.Forms.ToolStripMenuItem();
+            this.MoreContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.jsConsoleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.clearAllHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewSourceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -73,8 +73,8 @@ namespace MazillaFirafox
             ((System.ComponentModel.ISupportInitialize)(this.Reload)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Forward)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.GoTo)).BeginInit();
-            this.MoreContextMenuStrip.SuspendLayout();
             this.BrowserContextMenuStrip.SuspendLayout();
+            this.MoreContextMenuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -270,45 +270,13 @@ namespace MazillaFirafox
             this.geckoWebBrowser1.UseHttpActivityObserver = false;
             this.geckoWebBrowser1.Navigating += new System.EventHandler<Gecko.Events.GeckoNavigatingEventArgs>(this.geckoWebBrowser1_Navigating);
             this.geckoWebBrowser1.Navigated += new System.EventHandler<Gecko.GeckoNavigatedEventArgs>(this.geckoWebBrowser1_Navigated);
+            this.geckoWebBrowser1.NavigationError += new System.EventHandler<Gecko.Events.GeckoNavigationErrorEventArgs>(this.geckoWebBrowser1_NavigationError);
             this.geckoWebBrowser1.DocumentCompleted += new System.EventHandler<Gecko.Events.GeckoDocumentCompletedEventArgs>(this.geckoWebBrowser1_DocumentCompleted);
             this.geckoWebBrowser1.HistoryNewEntry += new System.EventHandler<Gecko.GeckoHistoryEventArgs>(this.geckoWebBrowser1_HistoryNewEntry);
             this.geckoWebBrowser1.ProgressChanged += new System.EventHandler<Gecko.GeckoProgressEventArgs>(this.geckoWebBrowser1_ProgressChanged);
             this.geckoWebBrowser1.CreateWindow += new System.EventHandler<Gecko.GeckoCreateWindowEventArgs>(this.geckoWebBrowser1_CreateWindow);
             this.geckoWebBrowser1.DocumentTitleChanged += new System.EventHandler(this.geckoWebBrowser1_DocumentTitleChanged);
             this.geckoWebBrowser1.ConsoleMessage += new System.EventHandler<Gecko.ConsoleMessageEventArgs>(this.geckoWebBrowser1_ConsoleMessage);
-            // 
-            // MoreContextMenuStrip
-            // 
-            this.MoreContextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.MoreContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.jsConsoleToolStripMenuItem,
-            this.clearAllHistoryToolStripMenuItem,
-            this.viewSourceToolStripMenuItem,
-            this.toolStripSeparator1,
-            this.aboutToolStripMenuItem});
-            this.MoreContextMenuStrip.Name = "contextMenuStrip1";
-            this.MoreContextMenuStrip.Size = new System.Drawing.Size(170, 98);
-            // 
-            // jsConsoleToolStripMenuItem
-            // 
-            this.jsConsoleToolStripMenuItem.Name = "jsConsoleToolStripMenuItem";
-            this.jsConsoleToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
-            this.jsConsoleToolStripMenuItem.Text = "Javascript console";
-            this.jsConsoleToolStripMenuItem.Click += new System.EventHandler(this.jsConsoleToolStripMenuItem_Click);
-            // 
-            // clearAllHistoryToolStripMenuItem
-            // 
-            this.clearAllHistoryToolStripMenuItem.Name = "clearAllHistoryToolStripMenuItem";
-            this.clearAllHistoryToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
-            this.clearAllHistoryToolStripMenuItem.Text = "Clear All History";
-            this.clearAllHistoryToolStripMenuItem.Click += new System.EventHandler(this.clearAllHistoryToolStripMenuItem_Click);
-            // 
-            // aboutToolStripMenuItem
-            // 
-            this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
-            this.aboutToolStripMenuItem.Text = "About ";
-            this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // BrowserContextMenuStrip
             // 
@@ -400,6 +368,32 @@ namespace MazillaFirafox
             this.RightClickViewSource.Text = "View Source";
             this.RightClickViewSource.Click += new System.EventHandler(this.ViewSource_Click);
             // 
+            // MoreContextMenuStrip
+            // 
+            this.MoreContextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.MoreContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.jsConsoleToolStripMenuItem,
+            this.clearAllHistoryToolStripMenuItem,
+            this.viewSourceToolStripMenuItem,
+            this.toolStripSeparator1,
+            this.aboutToolStripMenuItem});
+            this.MoreContextMenuStrip.Name = "contextMenuStrip1";
+            this.MoreContextMenuStrip.Size = new System.Drawing.Size(170, 98);
+            // 
+            // jsConsoleToolStripMenuItem
+            // 
+            this.jsConsoleToolStripMenuItem.Name = "jsConsoleToolStripMenuItem";
+            this.jsConsoleToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
+            this.jsConsoleToolStripMenuItem.Text = "Javascript console";
+            this.jsConsoleToolStripMenuItem.Click += new System.EventHandler(this.jsConsoleToolStripMenuItem_Click);
+            // 
+            // clearAllHistoryToolStripMenuItem
+            // 
+            this.clearAllHistoryToolStripMenuItem.Name = "clearAllHistoryToolStripMenuItem";
+            this.clearAllHistoryToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
+            this.clearAllHistoryToolStripMenuItem.Text = "Clear All History";
+            this.clearAllHistoryToolStripMenuItem.Click += new System.EventHandler(this.clearAllHistoryToolStripMenuItem_Click);
+            // 
             // viewSourceToolStripMenuItem
             // 
             this.viewSourceToolStripMenuItem.Name = "viewSourceToolStripMenuItem";
@@ -410,6 +404,13 @@ namespace MazillaFirafox
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
             this.toolStripSeparator1.Size = new System.Drawing.Size(166, 6);
+            // 
+            // aboutToolStripMenuItem
+            // 
+            this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
+            this.aboutToolStripMenuItem.Text = "About ";
+            this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // FFBrowserTab
             // 
@@ -432,8 +433,8 @@ namespace MazillaFirafox
             ((System.ComponentModel.ISupportInitialize)(this.Reload)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Forward)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.GoTo)).EndInit();
-            this.MoreContextMenuStrip.ResumeLayout(false);
             this.BrowserContextMenuStrip.ResumeLayout(false);
+            this.MoreContextMenuStrip.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

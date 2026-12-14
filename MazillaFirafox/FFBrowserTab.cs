@@ -85,7 +85,7 @@ namespace MazillaFirafox
 
         public void GoToUrL(string URL)
         {
-            geckoWebBrowser1.Navigate(URL);
+            webNavigate(URL);
         }
 
         private void UriChanged(string text)
@@ -205,7 +205,12 @@ namespace MazillaFirafox
         {
             if (text.Length > 0)
             {
-                geckoWebBrowser1.Navigate(text);
+                string final = text;
+                if (!isLegacy) {
+                    string result = Handler.CheckURI(text);
+                    if (result != "false") final = result;
+                }
+                geckoWebBrowser1.Navigate(final);
             }
         }
 
@@ -370,6 +375,17 @@ namespace MazillaFirafox
             }
 
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void geckoWebBrowser1_NavigationError(object sender, Gecko.Events.GeckoNavigationErrorEventArgs e)
+        {
+            if (e.Uri.ToString() != geckoWebBrowser1.Url.ToString())
+            {
+                string message = "Navigation error: Code " + e.ErrorCode + " on " + e.Uri
+                    + Environment.NewLine + Environment.NewLine
+                    + "Note that igbrowser:// urls are not supported on ExtV1 and that they may only be submitted via the navibox";
+                cons.error(message);
+            }
         }
     }
 }
