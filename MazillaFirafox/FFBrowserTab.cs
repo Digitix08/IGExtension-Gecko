@@ -205,7 +205,7 @@ namespace MazillaFirafox
         {
             if (text.Length > 0)
             {
-                geckoWebBrowser1.Navigate(GoToUrl.Text);
+                geckoWebBrowser1.Navigate(text);
             }
         }
 
