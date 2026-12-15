@@ -184,15 +184,5 @@ namespace MazillaFirafox
             if (ftab != null) ftab.Dispose();
             Directory.Delete(handler.TempPath, true);
         }
-
-        //private static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, uint dwFlags);
-
-        private static uint LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR = 0x00000100;
-
-        private static void LoadWin32Library(string libPath)
-        {
-            //IntPtr moduleHandle = LoadLibraryEx(libPath, IntPtr.Zero, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR);
-            //Console.WriteLine(moduleHandle);
-        }
     }
 }

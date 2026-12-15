@@ -122,7 +122,7 @@ namespace MazillaFirafox
             this.clearLogs.TabIndex = 2;
             this.clearLogs.Text = "Clear";
             this.clearLogs.UseVisualStyleBackColor = true;
-            this.clearLogs.Click += new System.EventHandler(this.button1_Click);
+            this.clearLogs.Click += new System.EventHandler(this.Clear_Click);
             // 
             // tableLayoutPanel1
             // 

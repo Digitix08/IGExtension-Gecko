@@ -95,7 +95,7 @@ namespace MazillaFirafox
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void Clear_Click(object sender, EventArgs e)
         {
             LogList.Items.Clear();
             infos = 0; warns = 0; errors = 0; miscs = 0;

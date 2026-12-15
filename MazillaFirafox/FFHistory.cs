@@ -17,7 +17,6 @@ namespace MazillaFirafox
         FFbrowser firafox;
         FFBrowserTab firaTab;
         bool UsesTab = false;
-        TextBox textBox1 = new TextBox();
         DateTime time = new DateTime();
         public void add(string s)
         {
@@ -56,7 +55,7 @@ namespace MazillaFirafox
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void Clear_Click(object sender, EventArgs e)
         {
             ClearHistory();
         }
@@ -66,21 +65,11 @@ namespace MazillaFirafox
             if (UsesTab) firaTab.ClearHistory();
             else firafox.ClearHistory();
         }
-        private void listView1_DoubleClick(object sender, EventArgs e) => GetItem();
+        private void HistList_DoubleClick(object sender, EventArgs e) => GetItem();
         private void GetItem()
         {
             if (UsesTab) firaTab.GoToUrL(listView1.SelectedItems[0].SubItems[1].Text);
             else firafox.GoToUrL(listView1.SelectedItems[0].SubItems[1].Text);
-        }
-
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void listView1_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-
         }
     }
 }
