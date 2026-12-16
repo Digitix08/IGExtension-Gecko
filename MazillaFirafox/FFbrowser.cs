@@ -48,15 +48,13 @@ namespace MazillaFirafox
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            geckoWebBrowser1.Navigate(home);
+            if (!isLegacy) webNavigate("igbrowser://home");
+            else webNavigate(home);
             aboutToolStripMenuItem.Text += getName() + "...";
         }
 
         //history
-        private void HistElem_Click(object sender, EventArgs e)
-        {
-            hist.Show();
-        }
+        private void HistElem_Click(object sender, EventArgs e) => hist.Show();
 
         private void geckoWebBrowser1_HistoryNewEntry(object sender, GeckoHistoryEventArgs e)
         {
@@ -77,20 +75,11 @@ namespace MazillaFirafox
             else hist.ClearHistory();
         }
 
-        public void ClearHistory()
-        {
-            geckoWebBrowser1.History.Clear();
-        }
+        public void ClearHistory() => geckoWebBrowser1.History.Clear();
+        public void GoToUrL(string URL) => webNavigate(URL);
 
-        public void GoToUrL(string URL)
-        {
-            webNavigate(URL);
-        }
-
-        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
+        private void ExitToolStripMenuItem_Click(object sender, EventArgs e) => Application.Exit();
+        private void CloseToolStripMenuItem_Click(object sender, EventArgs e) => Close();
 
         private void UriChanged(string text)
         {
@@ -155,7 +144,8 @@ namespace MazillaFirafox
 
         private void Home_Click(object sender, EventArgs e)
         {
-            geckoWebBrowser1.Navigate(home);
+            if (!isLegacy) webNavigate("igbrowser://home");
+            else webNavigate(home);
         }
 
         private void Reload_Click(object sender, EventArgs e)
@@ -236,7 +226,7 @@ namespace MazillaFirafox
 
         public void webNavigate(string text)
         {
-            if (text.Length > 0)
+            if (text != null && text.Length > 0)
             {
                 string final = text;
                 if (!isLegacy)
@@ -306,19 +296,19 @@ namespace MazillaFirafox
             ((PictureBox)sender).Image = pic;
         }
 
-        private void newWindowToolStripMenuItem_Click(object sender, EventArgs e)
+        private void NewWindowToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FFbrowser newtab = new FFbrowser(Handler);
             newtab.Show();
         }
 
-        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void AboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
             About abt = new About();
             abt.Show();
         }
 
-        private void javascriptConsoleToolStripMenuItem_Click(object sender, EventArgs e)
+        private void JavascriptConsoleToolStripMenuItem_Click(object sender, EventArgs e)
         {
             cons.Show();
             cons.BringToFront();
@@ -329,10 +319,7 @@ namespace MazillaFirafox
             cons.LogMessage(e.Message);
         }
 
-        private void clearAllHistoryToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ClrHistory();
-        }
+        private void ClearAllHistoryToolStripMenuItem_Click(object sender, EventArgs e) => ClrHistory();
 
         private void Undo_Click(object sender, EventArgs e)
         {
@@ -408,6 +395,34 @@ namespace MazillaFirafox
                     + "Note that igbrowser:// urls are not supported on ExtV1 and that they may only be submitted via the navibox";
                 cons.error(message);
             }
+        }
+
+        private void saveAsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog diag = new SaveFileDialog()
+            {
+                Title = "Save Webpage...",
+                InitialDirectory = "%homedir%",
+                Filter = "All files (*.*)|*.*|Html files (*.htm, *.html)|*.htm; *.html",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
+            if(diag.ShowDialog() == DialogResult.OK)
+                geckoWebBrowser1.SaveDocument(diag.FileName);
+        }
+
+        private void pageToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog diag = new OpenFileDialog()
+            {
+                Title = "Open Webpage...",
+                InitialDirectory = "%homedir%",
+                Filter = "All files (*.*)|*.*|Html files (*.htm, *.html)|*.htm; *.html",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
+            if (diag.ShowDialog() == DialogResult.OK)
+                geckoWebBrowser1.Navigate(diag.FileName);
         }
     }
 }

@@ -58,7 +58,8 @@ namespace MazillaFirafox
 
         private void FFBrowserTab_Load(object sender, EventArgs e)
         {
-            geckoWebBrowser1.Navigate(home);
+            if (!isLegacy) webNavigate("igbrowser://home");
+            else webNavigate(home);
             aboutToolStripMenuItem.Text += getName() + "...";
         }
 
@@ -151,7 +152,8 @@ namespace MazillaFirafox
 
         private void Home_Click(object sender, EventArgs e)
         {
-            geckoWebBrowser1.Navigate(home);
+            if (!isLegacy) webNavigate("igbrowser://home");
+            else webNavigate(home);
         }
 
         private void Reload_Click(object sender, EventArgs e)
@@ -168,7 +170,8 @@ namespace MazillaFirafox
 
         private void Search_Click(object sender, EventArgs e)
         {
-            geckoWebBrowser1.Navigate(defaultsearch + GoToUrl.Text);
+            if (!isLegacy) webNavigate("igbrowser://defaultsearch?q=" + GoToUrl.Text);
+            else webNavigate(defaultsearch + GoToUrl.Text);
         }
 
         private async void CurrentUrl_Click(object sender, EventArgs e)
