@@ -58,7 +58,7 @@ namespace MazillaFirafox
 
         private void FFBrowserTab_Load(object sender, EventArgs e)
         {
-            if (!isLegacy) webNavigate("igbrowser://home");
+            if (!isLegacy) webNavigate("igbrowser://home", true);
             else webNavigate(home);
             aboutToolStripMenuItem.Text += getName() + "...";
         }
@@ -145,27 +145,16 @@ namespace MazillaFirafox
             status.Text = "Done";
         }
 
-        private void Back_Click(object sender, EventArgs e)
-        {
-            geckoWebBrowser1.GoBack();
-        }
+        private void Back_Click(object sender, EventArgs e) => geckoWebBrowser1.GoBack();
 
         private void Home_Click(object sender, EventArgs e)
         {
-            if (!isLegacy) webNavigate("igbrowser://home");
+            if (!isLegacy) webNavigate("igbrowser://home", true);
             else webNavigate(home);
         }
 
-        private void Reload_Click(object sender, EventArgs e)
-        {
-            geckoWebBrowser1.Reload();
-        }
-
-        private void Forward_Click(object sender, EventArgs e)
-        {
-            geckoWebBrowser1.GoForward();
-        }
-
+        private void Reload_Click(object sender, EventArgs e) => geckoWebBrowser1.Reload();
+        private void Forward_Click(object sender, EventArgs e) => geckoWebBrowser1.GoForward();
         private void GoTo_Click(object sender, EventArgs e) => webNavigate(GoToUrl.Text);
 
         private void Search_Click(object sender, EventArgs e)
@@ -204,13 +193,14 @@ namespace MazillaFirafox
             }
         }
 
-        private void webNavigate(string text)
+        internal void webNavigate(string text, bool RefusePopups = false)
         {
-            if (text.Length > 0)
+            if (text != null && text.Length > 0)
             {
                 string final = text;
-                if (!isLegacy) {
-                    string result = Handler.CheckURI(text);
+                if (!isLegacy)
+                {
+                    string result = Handler.CheckURI(text, RefusePopups);
                     if (result != "false") final = result;
                 }
                 geckoWebBrowser1.Navigate(final);

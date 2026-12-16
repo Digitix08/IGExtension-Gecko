@@ -82,7 +82,7 @@ namespace MazillaFirafox
 
         //extras
         public void Log(string message) { Host.Log(message + Environment.NewLine + Environment.NewLine + Id); }
-        public string CheckURI(string uri) { return Host.ProcessURI(uri); }
+        public string CheckURI(string uri, bool RefusePopups) { return Host.ProcessURI(uri, RefusePopups); }
 
         // Extra metadata
         public string Icon => "icons/notes.png";
