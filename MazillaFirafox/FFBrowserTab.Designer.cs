@@ -37,6 +37,7 @@ namespace MazillaFirafox
             this.CurrentUrl = new System.Windows.Forms.ToolStripStatusLabel();
             this.status = new System.Windows.Forms.ToolStripStatusLabel();
             this.BrowserType = new System.Windows.Forms.ToolStripStatusLabel();
+            this.ToolStripSpacer = new System.Windows.Forms.ToolStripStatusLabel();
             this.Search = new System.Windows.Forms.PictureBox();
             this.GoTo = new System.Windows.Forms.PictureBox();
             this.Forward = new System.Windows.Forms.PictureBox();
@@ -99,7 +100,7 @@ namespace MazillaFirafox
             this.tableLayoutPanel1.Controls.Add(this.GoToUrl, 4, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(2);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 3;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
@@ -113,7 +114,7 @@ namespace MazillaFirafox
             this.More.Dock = System.Windows.Forms.DockStyle.Fill;
             this.More.Image = global::MazillaFirafox.Properties.Resources.more;
             this.More.Location = new System.Drawing.Point(676, 2);
-            this.More.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.More.Margin = new System.Windows.Forms.Padding(2);
             this.More.Name = "More";
             this.More.Size = new System.Drawing.Size(26, 28);
             this.More.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -132,7 +133,8 @@ namespace MazillaFirafox
             this.toolStripProgressBar1,
             this.CurrentUrl,
             this.status,
-            this.BrowserType});
+            this.BrowserType,
+            this.ToolStripSpacer});
             this.statusStrip1.Location = new System.Drawing.Point(0, 367);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Padding = new System.Windows.Forms.Padding(1, 0, 10, 0);
@@ -148,7 +150,7 @@ namespace MazillaFirafox
             // CurrentUrl
             // 
             this.CurrentUrl.Name = "CurrentUrl";
-            this.CurrentUrl.Size = new System.Drawing.Size(430, 15);
+            this.CurrentUrl.Size = new System.Drawing.Size(420, 15);
             this.CurrentUrl.Spring = true;
             this.CurrentUrl.Text = "CurrentUrl";
             this.CurrentUrl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -166,12 +168,18 @@ namespace MazillaFirafox
             this.BrowserType.Size = new System.Drawing.Size(76, 15);
             this.BrowserType.Text = "MazillaFiafox";
             // 
+            // ToolStripSpacer
+            // 
+            this.ToolStripSpacer.Name = "ToolStripSpacer";
+            this.ToolStripSpacer.Size = new System.Drawing.Size(10, 15);
+            this.ToolStripSpacer.Text = " ";
+            // 
             // Search
             // 
             this.Search.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Search.Image = global::MazillaFirafox.Properties.Resources.search;
             this.Search.Location = new System.Drawing.Point(646, 2);
-            this.Search.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Search.Margin = new System.Windows.Forms.Padding(2);
             this.Search.Name = "Search";
             this.Search.Size = new System.Drawing.Size(26, 28);
             this.Search.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -186,7 +194,7 @@ namespace MazillaFirafox
             this.GoTo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.GoTo.Image = global::MazillaFirafox.Properties.Resources.go;
             this.GoTo.Location = new System.Drawing.Point(616, 2);
-            this.GoTo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.GoTo.Margin = new System.Windows.Forms.Padding(2);
             this.GoTo.Name = "GoTo";
             this.GoTo.Size = new System.Drawing.Size(26, 28);
             this.GoTo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -201,7 +209,7 @@ namespace MazillaFirafox
             this.Forward.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Forward.Image = global::MazillaFirafox.Properties.Resources.arrow_forward;
             this.Forward.Location = new System.Drawing.Point(92, 2);
-            this.Forward.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Forward.Margin = new System.Windows.Forms.Padding(2);
             this.Forward.Name = "Forward";
             this.Forward.Size = new System.Drawing.Size(26, 28);
             this.Forward.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -216,7 +224,7 @@ namespace MazillaFirafox
             this.Reload.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Reload.Image = global::MazillaFirafox.Properties.Resources.arrow_reload;
             this.Reload.Location = new System.Drawing.Point(62, 2);
-            this.Reload.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Reload.Margin = new System.Windows.Forms.Padding(2);
             this.Reload.Name = "Reload";
             this.Reload.Size = new System.Drawing.Size(26, 28);
             this.Reload.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -231,7 +239,7 @@ namespace MazillaFirafox
             this.GoHome.Dock = System.Windows.Forms.DockStyle.Fill;
             this.GoHome.Image = global::MazillaFirafox.Properties.Resources.home;
             this.GoHome.Location = new System.Drawing.Point(32, 2);
-            this.GoHome.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.GoHome.Margin = new System.Windows.Forms.Padding(2);
             this.GoHome.Name = "GoHome";
             this.GoHome.Size = new System.Drawing.Size(26, 28);
             this.GoHome.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -246,7 +254,7 @@ namespace MazillaFirafox
             this.Back.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Back.Image = global::MazillaFirafox.Properties.Resources.arrow_back;
             this.Back.Location = new System.Drawing.Point(2, 2);
-            this.Back.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Back.Margin = new System.Windows.Forms.Padding(2);
             this.Back.Name = "Back";
             this.Back.Size = new System.Drawing.Size(26, 28);
             this.Back.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -487,5 +495,6 @@ namespace MazillaFirafox
         private System.Windows.Forms.ToolStripStatusLabel CurrentUrl;
         private System.Windows.Forms.ToolStripStatusLabel status;
         private System.Windows.Forms.ToolStripStatusLabel BrowserType;
+        private System.Windows.Forms.ToolStripStatusLabel ToolStripSpacer;
     }
 }

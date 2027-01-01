@@ -5,15 +5,20 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
-using IGExtensionCS;
+//using IGExtensionCS;
 
 namespace MazillaFirafox
 {
-    public class IGExtHandle : IExtension, ITab, ICommands, IExtensionContent, ISettingsProvider, IWindow, IHistory
+    public class MazConfig
     {
-        IHostContext Host;
+        public static readonly string mode = "x86"; //use x64 for 64bit, x86 for 32bit and any for autodetect
+    }
+    public class IGExtHandle// : IExtension, ITab, ICommands, IExtensionContent, ISettingsProvider, IWindow, IHistory
+    {
+        //IHostContext Host;
         IGExtensionNew ext;
         public string TempPath = Path.GetTempPath() + "MazillaFirafox";
+        private readonly string nl = Environment.NewLine;
         Assembly asm = Assembly.GetExecutingAssembly();
 
         public string Id => "18303b0f-2a7b-4237-844d-2d0c2c4191ec";//created with c# interactive. must be unique
@@ -30,9 +35,9 @@ namespace MazillaFirafox
         public bool SupportsFullScreen => false;
         public bool SupportsResize => true;
 
-        public void Initialize(IHostContext host) { ext = new IGExtensionNew(this); Host = host; host.Log(Name + " version " + Version + " initialized" + Environment.NewLine + Environment.NewLine + Id); }
+        /*public void Initialize(IHostContext host) { ext = new IGExtensionNew(this); Host = host; host.Log(Name + " version " + Version + " initialized" + Environment.NewLine + Environment.NewLine + Id); }
         public void OnLoaded() { }
-        public void OnUnloaded() { }
+        public void OnUnloaded() { }*/
 
         // ITab
         public string Title => "Maz Fira tab";
@@ -56,7 +61,7 @@ namespace MazillaFirafox
         public void OnRestore() { }
 
         // ICommands
-        public IEnumerable<ExtensionCommand> GetCommands() { return null; }
+        //public IEnumerable<ExtensionCommand> GetCommands() { return null; }
 
         //IExtensionContent
         public IntPtr CreateContentHandle() { return ext.displayElem; }
@@ -71,18 +76,18 @@ namespace MazillaFirafox
         public void OnWindowClosing() { ext.Clean(); }
 
         //ihistory
-        public event Action<HistoryEntry> HistoryNewEntry;
+        /*public event Action<HistoryEntry> HistoryNewEntry;
         public event Action<HistoryEntry[]> HistoryEntriesRemoved;
-        public event Action HistoryErased;
+        public event Action HistoryErased;*/
 
-        public void AddToHistory(string entry) { HistoryNewEntry?.Invoke(new HistoryEntry { Time = DateTime.Now.ToString(), Url = entry }); }
-        public void DoEraseHist() { HistoryErased?.Invoke(); }
-        public void EraseHistory(HistoryEntry[] entries) { }
-        public void EraseAllHistory() { ext.ClearHistory(); }
+        public void AddToHistory(string entry) { /*HistoryNewEntry?.Invoke(new HistoryEntry { Time = DateTime.Now.ToString(), Url = entry });*/ }
+        public void DoEraseHist() { /*HistoryErased?.Invoke();*/ }
+        /*public void EraseHistory(HistoryEntry[] entries) { }
+        public void EraseAllHistory() { ext.ClearHistory(); }*/
 
         //extras
-        public void Log(string message) { Host.Log(message + Environment.NewLine + Environment.NewLine + Id); }
-        public string CheckURI(string uri, bool RefusePopups) { return Host.ProcessURI(uri, RefusePopups); }
+        public void Log(string message) { /*Host.Log($"{message}{nl}{nl}{Id}");*/ }
+        public string CheckURI(string uri, bool RefusePopups) { return uri; /*Host.ProcessURI(uri, RefusePopups);*/ }
 
         // Extra metadata
         public string Icon => "icons/notes.png";

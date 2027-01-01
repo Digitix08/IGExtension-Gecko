@@ -18,6 +18,7 @@ namespace MazillaFirafox
         string home = "google.com";
         string defaultsearch = "http://www.google.com/search?q=";
         string TempPath;
+        private readonly string nl = Environment.NewLine;
         FFHistory hist;
         FFConsole cons;
         IGExtHandle Handler;
@@ -32,8 +33,29 @@ namespace MazillaFirafox
             if (handle != null) Handler = handle;
             else isLegacy = true;
             TempPath = Path.GetTempPath() + "MazillaFirafox";
+            string ExtLoc = Path.GetDirectoryName(GetType().Assembly.Location);
+            string FFPath = null;
+            string mode = MazConfig.mode;
+            if (mode == "x64")
+                FFPath = Path.Combine(ExtLoc, "Firefox64");
+            else if (mode == "x86")
+                FFPath = Path.Combine(ExtLoc, "Firefox32");
+            else if (mode == "any")
+            {
+                if (Environment.Is64BitProcess)
+                    FFPath = Path.Combine(ExtLoc, "Firefox64");
+                else
+                    FFPath = Path.Combine(ExtLoc, "Firefox32");
+            }
+
+            if (FFPath == null || !Directory.Exists(FFPath))
+            {
+                if (!isLegacy) Handler.Log($"ERROR: No compatible Firefox runtime found!{nl}Attempted path:{nl}{FFPath}");
+                else MessageBox.Show($"No compatible Firefox runtime found!{nl}Attempted path:{nl}{FFPath}", "MazillaFirafox Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
             if (!isLegacy) TempPath = Handler.TempPath;
-            Xpcom.Initialize("Firefox64");
+            Xpcom.Initialize(FFPath);
             InitializeComponent();
             cons = new FFConsole();
             if (isLegacy)
@@ -380,9 +402,7 @@ namespace MazillaFirafox
         {
             if (e.Uri.ToString() != geckoWebBrowser1.Url.ToString())
             {
-                string message = "Navigation error: Code " + e.ErrorCode + " on " + e.Uri
-                    + Environment.NewLine + Environment.NewLine
-                    + "Note that igbrowser:// urls are not supported on ExtV1 and that they may only be submitted via the navibox";
+                string message = $"Navigation error: Code {e.ErrorCode} on {e.Uri}{nl}{nl}Note that igbrowser:// urls are not supported on ExtV1 and that they may only be submitted via the navibox";
                 cons.error(message);
             }
         }

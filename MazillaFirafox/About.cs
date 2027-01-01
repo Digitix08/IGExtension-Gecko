@@ -17,7 +17,7 @@ namespace MazillaFirafox
             InitializeComponent();
             ext = new IGExtHandle();
             //GUIDLabel.Text = ext.Id;
-            this.Text = String.Format("{0} version {1}", AssemblyTitle, AssemblyVersion);
+            this.Text = String.Format("{0} version {1}, {2} edition", AssemblyTitle, AssemblyVersion, MazConfig.mode.ToUpper());
             /*this.labelProductName.Text = AssemblyProduct;
             this.labelVersion.Text = String.Format("Version {0}", AssemblyVersion);
             this.labelCopyright.Text = AssemblyCopyright;
